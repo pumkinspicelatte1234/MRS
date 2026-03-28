@@ -91,7 +91,7 @@ if st.button("Submit Rating"):
 
 
 # RECOMMENDATION
-st.subheader("🤖 Recommended Movies")
+st.subheader("Recommended Movies")
 
 def recommend(user, movies):
     if not user.history:
@@ -110,7 +110,7 @@ for m in recs:
 
 
 # SEARCH
-st.subheader("🔍 Search Movies")
+st.subheader("Search Movies")
 
 search_text = st.text_input("Search by title")
 genre_filter = st.selectbox("Filter by genre", ["All"] + list(set(m.genre for m in st.session_state.movies)))
@@ -146,12 +146,6 @@ trending = sorted(
 
 for m in trending:
     st.write(f"{m.title}, Views: {m.views}, {m.avg_rating():.1f}")
-
-# USER HISTORY
-st.subheader("User Watch History")
-
-for m, r in user.history:
-    st.write(f"{m.title} | Rating: {r}")
 
 
 # ADMIN PANEL
